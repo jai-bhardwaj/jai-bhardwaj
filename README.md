@@ -1,32 +1,23 @@
 ### Sujal Sharma
 
-Software engineer in Hyderabad. I build the data infrastructure behind AI products at
-Orbital — a ClickHouse → Postgres sync running on BullMQ workers under Kubernetes.
+I build integrations and data pipelines that hold up in production: re-runnable, rate-limit-aware, and recoverable when one record goes wrong.
 
-**One idea runs through everything below: each project refuses to report a conclusion its
-measurement doesn't support.** That sounds like a slogan until you look at what it costs —
-`restore-proof` writes `UNVERIFIED` even when the backup command exits 0, and `evalgate`
-declines to name a winner on a difference it can't resolve.
+**At Fairground (formerly Orbital), Hyderabad:**
+- **CRM sync** for Salesforce, HubSpot and Attio: OAuth, webhooks, a 5-minute scheduled sync, idempotent writes and a replayable dead-letter queue, on BullMQ workers under Kubernetes.
+- **Data migrations:** Snowflake → Postgres ingestion; a vendor pipeline moved from AWS Glue/Spark to Databricks, and ClickHouse → Postgres.
+- **Webhook ingestion** on tRPC + Next.js, and a 50% cut in build time.
 
-| | |
+Before that I took page loads from 15 s to 1.2 s (12.5×).
+
+| Project | What it shows |
 |---|---|
-| **[restore-proof](https://github.com/jai-bhardwaj/restore-proof)** | A backup you haven't restored isn't a backup, it's a claim. Postgres replication + WAL archiving, and a verifier that restores every backup into a throwaway instance and queries it. Three states: `VERIFIED`, `UNVERIFIED`, `FAILED`. |
-| **[driftscan](https://github.com/jai-bhardwaj/driftscan)** | A sync job that reports success has told you it didn't crash — not that the two stores agree. Bucketed count+XOR comparison; finding 6 bad rows in 50,000 reads 1,195 of them. |
-| **[evalgate](https://github.com/jai-bhardwaj/evalgate)** | An eval harness for LLM and agent systems that separates *"no difference"* from *"not measured"*. Detecting a +3-point improvement on a 73% baseline needs ~3,300 cases per variant; most published comparisons use 50–100. |
-| **[mach-zero](https://github.com/jai-bhardwaj/mach-zero)** | C++20 algorithmic trading system — order book, pre-trade risk gate, strategy engine, Aeron IPC, SBE wire format, QuestDB. ~11k lines of hand-written C++, 173 tests. |
-| **[spsc-queue](https://github.com/jai-bhardwaj/spsc-queue)** | Wait-free single-producer/single-consumer ring buffer. Release/acquire ordering verified by a 500k-item soak under ThreadSanitizer. |
+| **[exa-account-researcher](https://github.com/jai-bhardwaj/exa-account-researcher)** | Company name in, CRM-ready JSON out: funding, hiring, launch and leadership signals from Exa search, plus a cited summary, mapped onto HubSpot/Attio properties. |
+| **[csv-to-notion](https://github.com/jai-bhardwaj/csv-to-notion)** | A Notion importer you can run twice. Upserts by key, retries 429s with `Retry-After`, and writes failed rows to a file you can replay. |
+| **[driftscan](https://github.com/jai-bhardwaj/driftscan)** | Checks whether two data stores actually agree after a sync. Bucketed count+XOR; finding 6 bad rows in 50,000 reads 1,195 of them. |
 | **[k8secret](https://github.com/jai-bhardwaj/k8secret)** | Native macOS client for the Kubernetes API. Signed DMG, sha256-gated updater, fail-closed TLS. MIT. |
+| **[mach-zero](https://github.com/jai-bhardwaj/mach-zero)** | C++20 trading system: order book, pre-trade risk gate, Aeron IPC, SBE wire format. ~11k hand-written lines, 173 tests. Demo: https://mach-zero.vercel.app |
+| **Pinnacle** ([backend](https://github.com/jai-bhardwaj/trading-backend), [frontend](https://github.com/jai-bhardwaj/pinnaclealgo)) | Multi-user algo trading platform: strategy signals → Redis pub/sub → order manager → broker, with a Next.js dashboard. |
 
-**I publish the corrections too.** mach-zero's README carries a latency table I withdrew:
-the harness timed a single operation between two `steady_clock` reads, and on Apple silicon
-that clock's 41.7 ns tick meant every figure I'd published was one or two ticks of the
-instrument rather than a measurement of the code. `restore-proof` caught its own failure
-mode the same way — a permissions mistake made the restored container run `initdb`, and it
-came up as a pristine empty cluster that passed every health check and contained nothing.
+`Python` · `TypeScript` · `React / Next.js` · `Node` · `PostgreSQL` · `Redis` · `Kubernetes` · `Docker` · `C++` · `Swift`
 
-**I use AI seriously in the loop** — design, debugging, review. The architecture decisions
-and the bugs are mine.
-
-`C++20` · `Python` · `TypeScript / Next.js` · `PostgreSQL` · `ClickHouse` · `Kubernetes` · `Linux`
-
-[sujalsharma.com](https://sujalsharma.com) · [LinkedIn](https://www.linkedin.com/in/sharmasujal/)
+https://sujalsharma.com · http://linkedin.com/in/sharmasujal
